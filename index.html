@@ -3,29 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VayuVoid</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6;
-         max-width: 720px; margin: 0 auto; padding: 32px 16px; background: #fffaf0; color: #3a2a22; }
-  @media (prefers-color-scheme: dark) { body { background: #1d1a18; color: #eee3d8; } }
-  h1 { font-size: 2em; margin-bottom: 0.1em; }
-  .muted { opacity: 0.7; margin-top: 0; }
-  .game { border: 1px solid currentColor; border-radius: 12px; padding: 12px 16px; margin: 24px 0; }
-  .game h2 { margin: 0 0 4px; font-size: 1.3em; }
-  a { color: inherit; }
-</style>
+<title>VayuVoid: small, cosy games</title>
+<meta name="description" content="VayuVoid makes small, cosy games for Android, including Whisker Climb and Save Me Later.">
+<meta name="theme-color" content="#f4b83f">
+<link rel="canonical" href="https://vayuvoid.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VayuVoid">
+<meta property="og:description" content="Small, cosy games for Android.">
+<meta property="og:url" content="https://vayuvoid.github.io/">
+<meta property="og:image" content="https://vayuvoid.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>VayuVoid</h1>
-<p class="muted">Small, cosy games.</p>
+<header class="hero">
+  <div class="field">
+    <h1>VayuVoid</h1>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="intro">
+    <p>Small, cosy games.</p>
+    <nav aria-label="Main">
+      <a href="#whisker-climb">Whisker Climb</a>
+      <a href="#save-me-later">Save Me Later</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<div class="game">
-  <h2>Whisker Climb</h2>
-  <p>A cat climbs an endless maze, snacking on kibble and dodging household hazards. For Android.</p>
-  <p><a href="whiskerclimb/privacy.html">Privacy policy</a></p>
-</div>
+<main>
+  <section class="climb" id="whisker-climb">
+    <div class="copy">
+      <h2>Whisker Climb</h2>
+      <p class="lead">A cat climbs an endless maze, snacking on kibble and dodging household hazards.</p>
+      <p>Chase a high score, unlock items and upgrades, and see how your climb compares on the global leaderboards.</p>
+      <p class="meta">For Android. Includes ads and optional in-app purchases.</p>
+      <p><a href="whiskerclimb/privacy.html">Whisker Climb privacy policy</a></p>
+    </div>
+    <svg class="maze" viewBox="-6 -6 492 792" role="img" aria-label="Illustration of a cat partway up a tall maze, with a trail of kibble leading to the way out at the top">
+<path d="M210 810L210 750L150 750L150 690L90 690L90 630L90 570L150 570L210 570L210 510" fill="none" stroke="#5d3560" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0h60M60 0h60M120 0h60M180 0h60M240 0h60M360 0h60M420 0h60M60 60h60M180 60h60M240 60h60M300 60h60M360 60h60M180 120h60M360 120h60M420 120h60M120 180h60M300 180h60M0 240h60M180 240h60M300 240h60M360 240h60M60 300h60M240 300h60M360 300h60M420 300h60M0 360h60M60 360h60M180 360h60M300 360h60M360 360h60M60 420h60M120 420h60M360 420h60M60 480h60M120 480h60M180 480h60M60 540h60M120 540h60M240 540h60M300 540h60M420 540h60M120 600h60M180 600h60M300 600h60M360 600h60M120 660h60M240 660h60M300 660h60M360 660h60M420 660h60M60 720h60M180 720h60M300 720h60M360 720h60M0 780h60M60 780h60M120 780h60M240 780h60M300 780h60M360 780h60M420 780h60M0 0v60M0 60v60M0 120v60M0 180v60M0 240v60M0 300v60M0 360v60M0 420v60M0 480v60M0 540v60M0 600v60M0 660v60M0 720v60M60 60v60M60 120v60M60 420v60M60 540v60M60 600v60M60 660v60M120 60v60M120 120v60M120 180v60M120 240v60M120 300v60M120 600v60M120 720v60M180 60v60M180 240v60M180 300v60M180 360v60M180 660v60M240 120v60M240 180v60M240 360v60M240 480v60M240 540v60M240 720v60M300 60v60M300 180v60M300 240v60M300 300v60M300 360v60M300 420v60M300 660v60M360 120v60M360 420v60M360 480v60M360 540v60M420 180v60M420 420v60M480 0v60M480 60v60M480 120v60M480 180v60M480 240v60M480 300v60M480 360v60M480 420v60M480 480v60M480 540v60M480 600v60M480 660v60M480 720v60" fill="none" stroke="#f3a6a0" stroke-width="9" stroke-linecap="round"/>
+<g fill="#f4b83f"><circle cx="150" cy="510" r="6"/><circle cx="90" cy="510" r="6"/><circle cx="30" cy="510" r="6"/><circle cx="30" cy="450" r="6"/><circle cx="30" cy="390" r="6"/><circle cx="90" cy="390" r="6"/><circle cx="150" cy="390" r="6"/><circle cx="150" cy="330" r="6"/><circle cx="150" cy="270" r="6"/><circle cx="150" cy="210" r="6"/><circle cx="210" cy="210" r="6"/><circle cx="210" cy="150" r="6"/><circle cx="150" cy="150" r="6"/><circle cx="150" cy="90" r="6"/><circle cx="150" cy="30" r="6"/><circle cx="210" cy="30" r="6"/><circle cx="270" cy="30" r="6"/><circle cx="330" cy="30" r="6"/></g>
+<g transform="translate(210 510)"><path d="M-21 2V-21L-9-13Q0-15 9-13L21-21V2Q21 20 0 20T-21 2Z" fill="#fff6df"/><path d="M-9-1v4M9-1v4M-4 8Q0 12 4 8" fill="none" stroke="#3a1b3d" stroke-width="3.5" stroke-linecap="round"/><path d="M-16 7l-13-2M-16 11l-12 3M16 7l13-2M16 11l12 3" stroke="#fff6df" stroke-width="2" stroke-linecap="round"/></g>
+</svg>
+  </section>
 
-<p>Contact: <a href="mailto:vayuvoid@gmail.com">vayuvoid@gmail.com</a></p>
+  <section class="later" id="save-me-later">
+    <h2>Save Me Later</h2>
+    <div class="copy">
+      <p class="lead">No ads, no accounts and no internet connection. Your progress stays on your phone.</p>
+      <p class="meta">For Android.</p>
+      <p><a href="savemelater/privacy.html">Save Me Later privacy policy</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <p>Found a bug, or want to say hello?</p>
+  <a class="mail" href="mailto:vayuvoid@gmail.com">vayuvoid@gmail.com</a>
+</footer>
+<script src="assets/wind.js"></script>
 </body>
 </html>

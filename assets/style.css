@@ -1,0 +1,58 @@
+@font-face { font-family: "Baloo 2"; src: url(fonts/baloo-2-latin-wght-normal.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --marigold: #f4b83f;
+  --aubergine: #3a1b3d;
+  --petal: #f3a6a0;
+  --milk: #fff6df;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--marigold); color: var(--aubergine); font: 400 1.1875rem/1.6 Mukta, system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1, h2, .intro > p, .mail { font-family: "Baloo 2", Mukta, system-ui, sans-serif; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 4px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 4px; }
+
+.hero { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 30rem; }
+.field { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { font-size: 20vw; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+/* Once the field is drawn, the canvas shows the name; the h1 stays for screen readers. */
+.drawn h1 { opacity: 0; }
+.intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.25rem var(--gutter); }
+.intro > p { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 700; line-height: 1.2; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; font-weight: 600; }
+nav a { padding: 0.6rem 0; }
+
+h2 { font-size: clamp(3.25rem, 9vw, 8rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.03em; text-wrap: balance; }
+.lead { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.4; }
+.meta { font-weight: 600; }
+.copy { display: grid; gap: 1.25rem; max-width: 33rem; }
+.copy h2 { margin-bottom: 0.75rem; }
+
+.climb { display: grid; grid-template-columns: 1fr minmax(0, 32rem); gap: 3rem 6vw; padding: 0 var(--gutter); background: var(--aubergine); color: var(--milk); }
+.climb .copy { align-self: center; padding: 6rem 0; }
+.maze { display: block; width: 100%; height: auto; margin: 4rem 0; }
+
+.later { display: grid; grid-template-columns: 1fr minmax(0, 32rem); align-items: end; gap: 3rem 6vw; padding: 9rem var(--gutter) 8rem; background: var(--petal); }
+.later h2 { max-width: 5em; }
+
+footer { padding: 6rem var(--gutter); }
+.mail { display: inline-block; margin-top: 0.25rem; font-size: clamp(1.75rem, 6.5vw, 5.5rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+.mail:hover { text-decoration-thickness: 0.1em; }
+
+@media (max-width: 800px) {
+  .climb, .later { grid-template-columns: minmax(0, 1fr); }
+  .climb .copy { padding: 5rem 0 0; }
+  .maze { max-width: 26rem; margin: 1rem auto 5rem; }
+  .later { padding-block: 5rem; }
+  footer { padding-block: 4rem; }
+  nav { gap: 0 1.25rem; font-size: 1.0625rem; }
+}
+@media (orientation: portrait) { h1 { font-size: 34vw; width: min-content; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
