@@ -1,81 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whisker Climb — Privacy Policy</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6;
-         max-width: 720px; margin: 0 auto; padding: 24px 16px; background: #fffaf0; color: #3a2a22; }
-  @media (prefers-color-scheme: dark) { body { background: #1d1a18; color: #eee3d8; } }
-  h1 { font-size: 1.8em; margin-bottom: 0.2em; }
-  .muted { opacity: 0.7; }
-  a { color: inherit; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - Whisker Climb</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+      color: #1e2433;
+      background: #f7f8fc;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(20, 22, 43, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.65rem;
+      color: #14162b;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 1.6rem;
+      color: #14162b;
+    }
+    h3 {
+      font-size: 1rem;
+      margin-top: 1.3rem;
+    }
+    code, a {
+      overflow-wrap: anywhere;
+    }
+    ul, ol {
+      padding-left: 1.35rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    .note {
+      background: #eef2ff;
+      border-left: 4px solid #4f63d2;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 16px 0;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e4e7f0;
+      font-size: 0.9rem;
+      color: #555e75;
+    }
+  </style>
 </head>
 <body>
-<!--
-  Hosted publicly (GitHub Pages) and linked from Play Console → App content → Privacy policy.
-  Update "Last updated" and the relevant section whenever the game's data handling changes.
-  This is a starting point, not legal advice.
--->
-<h1>Whisker Climb — Privacy Policy</h1>
-<p class="muted">Last updated: 28 December 2026</p>
+  <main>
+    <h1>Privacy Policy: Whisker Climb</h1>
+    <p>For the Android game <strong>Whisker Climb</strong> (<code>com.whiskerclimb.game</code>). Last updated: 1 January 2027.</p>
 
-<p>This policy explains how the mobile game <strong>Whisker Climb</strong> ("the game", "we") handles information.
-The game is developed by <strong>VayuVoid</strong>.</p>
+    <h2>Who we are</h2>
+    <p>Whisker Climb is published by <strong>VayuVoid</strong>. If you have questions about this policy or your data, email <strong>vayuvoid@gmail.com</strong>.</p>
 
-<h2>Information stored on your device</h2>
-<p>The game saves your progress on your device: high score, coins and diamonds, items you have unlocked or equipped,
-upgrade levels, a record of purchases already delivered, and settings such as volume. We don't receive this data. It is
-deleted from your device when you uninstall the game or clear its storage. Scores and a cloud copy of your progress can
-also be stored by Google Play Games, as described below.</p>
+    <h2>What we collect and why</h2>
+    <p>You can play Whisker Climb offline without signing in. Online features are optional and use Google Play Games sign-in.</p>
 
-<p>The game doesn't ask you to create an account. It doesn't access your contacts, camera, microphone, files or
-precise location, and we don't collect your name, email address or other personal information.</p>
+    <h3>1. Account and profile (only if you sign in with Google Play Games)</h3>
+    <p>When you sign in to Google Play Games and use online features, the game sends a Google Play Games server auth code to our server (Firebase Cloud Functions in <code>asia-south1</code>, Firestore database). Our server verifies it with Google and creates a Firebase account (<code>pg_&lt;Play Games player ID&gt;</code>).</p>
+    <p>We store on our server (<code>players/{uid}</code> and <code>codes/{code}</code>):</p>
+    <ul>
+      <li><strong>Play Games player ID</strong> (used as your internal account ID, prefixed with <code>pg_</code>).</li>
+      <li><strong>Google Play display name</strong> (read from Google Play Games; updated each time you sign in).</li>
+      <li><strong>Permanent 6-character player code</strong> (public ID you can share with friends; it never grants access to your account).</li>
+      <li><strong>Game progress summary:</strong> best score, best height, total finished runs (only ever kept as the highest value reported), equipped cat skin ID, and equipped hat ID.</li>
+      <li><strong>Account creation time</strong> (Unix timestamp).</li>
+      <li><strong>Friend-sharing choice:</strong> whether you agreed to share your name, cat and best scores with friends (<code>null</code> until asked, then <code>true</code> or <code>false</code>), plus a counter (<code>sharing_rev</code>) that tracks changes to that choice.</li>
+      <li><strong>Invite link reference</strong> (the pair ID of the player who invited you, if you linked an invite code).</li>
+    </ul>
+    <p><strong>How friend sharing works:</strong></p>
+    <ul>
+      <li>Nothing about you (name, cat, best score, best height) is shown to other players unless you explicitly agree to sharing (<code>sharing: true</code>).</li>
+      <li>If you later turn sharing off, friends stop seeing your name, cat and scores, and your name is cleared from any unreceived friend rewards that still hold it.</li>
+      <li>Names come only from Google Play Games. The game has no chat and no custom typed names.</li>
+    </ul>
 
-<h2>Advertising</h2>
-<p>The game shows two kinds of ads: optional rewarded video ads, which you can choose to watch for rewards such as an
-extra life, coins, diamonds or a boost, and full-screen ads that sometimes appear between runs and can be skipped.
-Ads are provided by Google AdMob. To show and measure ads, and to prevent fraud, Google may collect and process
-data such as your device's advertising ID, your IP address (which can be used to estimate your general location),
-device and app information, crash and performance diagnostics, and how you interact with ads. This data is
-encrypted in transit. Depending on your region and your choices, ads may be personalised.</p>
-<p>In the European Economic Area, the UK and some other regions, the game asks for your consent before
-personalised ads are shown. You can change your choice at any time with the <em>Privacy choices</em> button in the
-game's Settings.</p>
-<p>Learn how Google uses data: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>.
-You can reset or delete your advertising ID in your device settings (Settings → Google → Ads, or Settings → Privacy → Ads).</p>
+    <h3>2. Friends and rewards (only if you sign in and use Friends)</h3>
+    <ul>
+      <li><strong>Friend pairs (<code>pairs/{hash}</code>):</strong> an HMAC-SHA256 hash of the two players' IDs (using a server secret), the two player IDs while the pair is active, relationship status (<code>invited</code>, <code>pending</code>, <code>friends</code>, <code>removed</code>, or <code>blocked</code>), who sent the request, who must answer, who blocked (if blocked), whether the pair came from an invite or a friend add, who invited whom, whether the one-time reward has been settled, and the creation timestamp.</li>
+      <li><strong>Rewards (<code>players/{uid}/rewards/{id}</code>):</strong> coins and diamonds owed to you, the reason (<code>invite</code>, <code>invited</code>, or <code>add</code>), the other player's display name (only if they agreed to share it, and never for an unaccepted invite), their player ID (<code>from</code>), and whether your game has confirmed receipt. When you acknowledge a reward, or if the other player revokes sharing or deletes their account, their name and ID are removed from the reward record.</li>
+      <li><strong>Reward and rate limits (<code>limits/{hash}</code>):</strong> stored under an HMAC-SHA256 hash of your player ID (cannot be reversed without the server secret). Records whether you were already linked as an invited player (<code>invited</code>), how many invite and add rewards have been paid (<code>invites_paid</code>, <code>adds_paid</code>), and short-window activity counts (<code>used</code>: how many code lookups, friend requests, syncs, list reads, reward receipts, friend changes and repeated deletions were made in the current hour or day) used only to prevent abuse.</li>
+    </ul>
 
-<h2>Purchases</h2>
-<p>The game may offer optional in-app purchases, such as diamonds, coins or removing ads. Payments are handled by Google
-Play, and we never receive your card or other payment details. The game receives your purchase history for this game from
-Google Play (which item was bought, its status and a purchase token) so that it can deliver and restore what you bought.
-As the seller, we can also see order records in Google Play, for example to handle refunds. Removing ads takes away the
-video and full-screen ads.</p>
+    <h3>3. Purchases (only if you make an in-app purchase)</h3>
+    <p>In-app purchases are handled by <strong>Google Play Billing</strong>. We never receive your payment card or bank details.</p>
+    <p>To verify a purchase and prevent duplicate granting, the game sends the product ID and Google Play purchase token to our server (<code>verifyPurchase</code> / <code>purchaseSaved</code>), which checks the token with Google Play's Developer API. No sign-in is required for this check.</p>
+    <p>We store (<code>purchases/{hash}</code>):</p>
+    <ul>
+      <li><strong>SHA-256 hash of the purchase token</strong> (the raw token is not stored in our database).</li>
+      <li><strong>Product ID.</strong></li>
+      <li><strong>Whether the purchase has been saved by the game</strong> (<code>saved</code>).</li>
+      <li><strong>Verification timestamp.</strong></li>
+    </ul>
+    <p>This record is not linked to your player ID.</p>
 
-<h2>Google Play Games (leaderboards and cloud save)</h2>
-<p>On Android, the game can use Google Play Games Services to sign you in with your existing Play Games profile
-(no separate account is created) and to show global leaderboards. When you finish a run, your score and the height
-you climbed are sent to Google Play Games, and your Play Games display name, avatar and scores are visible to other
-players on the leaderboards. This data is processed by Google under the
-<a href="https://policies.google.com/privacy">Google Privacy Policy</a>; you can manage your Play Games profile and
-its visibility in the Google Play Games app. We don't receive your email address or other Google account details.</p>
+    <h3>4. Anonymous usage counts</h3>
+    <p>The game sends aggregate usage counts to our server (<code>report</code>) when you open or leave the game and after a run. No login, player ID, or device ID is sent.</p>
+    <p>Our server only adds numbers to daily totals (<code>metrics/{YYYY-MM-DD}</code> and <code>cohorts/{first_day}</code>):</p>
+    <ul>
+      <li>How many days since a player's first day they opened the game (<code>day_N</code>, stored by first-play date only).</li>
+      <li>Milestone steps reached (<code>run1</code>, <code>run2</code>, <code>run3</code>, <code>run5</code>, <code>run10</code>, <code>signin</code>, <code>purchase</code>, <code>friend</code>).</li>
+      <li>Daily totals for runs, seconds played, ad placements offered/watched (<code>revive</code>, <code>double</code>, <code>diamond</code>, <code>daily</code>, <code>boost</code>, <code>run</code>), and store offers shown/bought (<code>starter</code>, <code>noads</code>).</li>
+    </ul>
+    <p>Because these are strictly anonymous sums with no user identifier, they cannot be tied back to you or individually deleted.</p>
 
-<p>When cloud save is available and you are signed in, the game also stores a copy of your progress in your Google
-account through Google Play Games, so you can restore it on another device. We can't see this copy. You can delete your
-Play Games data for this game in the Google Play Games app or your Google account settings.</p>
+    <h3>5. Ads (Google AdMob &amp; UMP consent)</h3>
+    <p>Whisker Climb shows optional rewarded ads and occasional skippable ads via <strong>Google AdMob</strong> (none of them once you buy Remove Ads). AdMob may collect your <strong>Advertising ID</strong>, IP address/approximate location, device info, and diagnostics to serve and measure ads in accordance with Google's privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
+    <p>Where required (such as the EEA and certain US states), we show Google's User Messaging Platform (UMP) consent form before loading ads. You can change your choice at any time in <strong>Settings → Privacy choices</strong>.</p>
 
-<h2>Children</h2>
-<p>The game is intended for players aged 13 and over, and we don't knowingly collect personal information from
-children under 13.</p>
+    <h3>6. Saved Games and Leaderboards (Google Play Games)</h3>
+    <p>If you sign in to Google Play Games, your game progress may be backed up to <strong>Google Play Games Saved Games</strong> (stored in your own Google account, not on our server), and your best score and best height are submitted to <strong>Google Play Games Leaderboards</strong>. Achievements are unlocked on your Google Play Games account when configured. Google's privacy policy applies to data handled by Google Play Games.</p>
 
-<h2>Changes</h2>
-<p>We may update this policy when the game changes (for example if new features are added). The latest
-version will always be on this page with its "Last updated" date.</p>
+    <h3>7. Local storage and notifications on your phone</h3>
+    <ul>
+      <li>Your save file, settings, and (if signed in) Firebase refresh token are stored locally on your device. In release builds, the save file is encrypted (<code>save.dat</code>).</li>
+      <li>The optional daily reminder is a <strong>local Android notification</strong> scheduled on your phone only if you say yes. It sends no data to our server. You can turn it off in <strong>Settings</strong>.</li>
+    </ul>
 
-<h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:vayuvoid@gmail.com">vayuvoid@gmail.com</a></p>
+    <h2>How we share data</h2>
+    <p>We do <strong>not</strong> sell your personal data. We share data only with the service providers needed to run the game:</p>
+    <ul>
+      <li><strong>Google Firebase</strong> (Cloud Functions, Firestore, Authentication) — hosts our server in <code>asia-south1</code>.</li>
+      <li><strong>Google Play Services / Play Games / Play Billing</strong> — sign-in, leaderboards, achievements, Saved Games, and in-app purchase verification.</li>
+      <li><strong>Google AdMob</strong> — advertising (subject to your consent choices).</li>
+      <li><strong>Other Whisker Climb players</strong> — only if you choose to share (<code>sharing: true</code>). Friends see your Google Play display name, cat skin/hat, and best score/height. Pending friend requests, an invited player (who sees who invited them), and the blocker's blocked list show only your display name (never your cat or scores).</li>
+    </ul>
+
+    <h2>How long we keep data and how to delete it</h2>
+    <p>You can delete your online Whisker Climb account at any time:</p>
+    <ol>
+      <li><strong>In the game:</strong> open <strong>Settings → Delete online account</strong> and confirm.</li>
+      <li><strong>On the web:</strong> see our deletion instructions at <a href="https://vayuvoid.github.io/whiskerclimb/delete-account.html">https://vayuvoid.github.io/whiskerclimb/delete-account.html</a> or email <strong>vayuvoid@gmail.com</strong>.</li>
+    </ol>
+    <p><strong>What deletion removes:</strong></p>
+    <ul>
+      <li>Your player profile (<code>players/{uid}</code>): name, skin, hat, best score, best height, run count, sharing choice, and creation time.</li>
+      <li>Your permanent player code (<code>codes/{code}</code>).</li>
+      <li>Your pending/received reward records (<code>players/{uid}/rewards</code>).</li>
+      <li>Your Firebase Authentication login.</li>
+      <li>Your player ID, name, and metadata from every friend pair you were part of (each pair is stripped to only <code>{ settled, status }</code>, where <code>status</code> is <code>"removed"</code> or <code>"blocked"</code> so existing blocks remain in force).</li>
+      <li>Your display name and player ID from any other player's unreceived reward records.</li>
+    </ul>
+    <p><strong>What stays after deletion:</strong></p>
+    <ul>
+      <li><strong>Hashed reward/rate limits (<code>limits/{hash}</code>):</strong> a keyed HMAC-SHA256 hash storing whether you were already invited, how many invite/add rewards were paid, and the <code>lookups</code>, <code>requests</code> and <code>deletions</code> counters of the current hour or day (all others, and expired ones, are dropped on deletion). Kept while the game runs to prevent deleting and rejoining to reset reward limits.</li>
+      <li><strong>Note:</strong> Google's standard server logs hold IP addresses for requests (including anonymous usage reports). The game also reads the Google Play Install Referrer once for a friend invite code. A second phone or reinstall opened while signed in to Play Games will create a new empty online account automatically.</li>
+      <li><strong>Stripped pair records (<code>pairs/{hash}</code>):</strong> only the hashed pair ID, whether its one-time reward was settled, and whether it was <code>"blocked"</code> or <code>"removed"</code> (no player IDs, names, or scores).</li>
+      <li><strong>Purchase verification records (<code>purchases/{hash}</code>):</strong> SHA-256 token hash, product ID, saved flag, and timestamp. Not linked to your player ID.</li>
+      <li><strong>Anonymous aggregate usage counts (<code>metrics/</code>, <code>cohorts/</code>):</strong> contain no player or device ID.</li>
+      <li><strong>Local progress on your phone:</strong> stays on your device until you clear app data or uninstall.</li>
+      <li><strong>Google Play Games data</strong> (Saved Games, leaderboards, achievements): managed by Google in your Google account settings.</li>
+    </ul>
+    <p>If you sign in again later with the same Google Play Games account, a new player code is created, but previously settled pairs and reward limits stay settled.</p>
+
+    <h2>Children</h2>
+    <p>Whisker Climb's target audience on Google Play is <strong>13+</strong>. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, contact <strong>vayuvoid@gmail.com</strong> and we will delete it.</p>
+
+    <h2>Security</h2>
+    <p>All traffic between the game and our server uses HTTPS. Clients cannot read or write the Firestore database directly; only our Cloud Functions can access it, and functions enforce authentication, input validation, and rate limits per player and per IP address (the address is only held in memory for about a minute for this, never stored by us). Pair and limit IDs are hashed with HMAC-SHA256 using a server secret. Purchase tokens are stored only as SHA-256 hashes.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy when features change. The latest version will always be available at <a href="https://vayuvoid.github.io/whiskerclimb/privacy.html">https://vayuvoid.github.io/whiskerclimb/privacy.html</a>.</p>
+  </main>
 </body>
 </html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Your Whisker Climb Online Account</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+      color: #1e2433;
+      background: #f7f8fc;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(20, 22, 43, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.65rem;
+      color: #14162b;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 1.6rem;
+      color: #14162b;
+    }
+    ul, ol {
+      padding-left: 1.35rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    .note {
+      background: #eef2ff;
+      border-left: 4px solid #4f63d2;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 16px 0;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e4e7f0;
+      font-size: 0.9rem;
+      color: #555e75;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Delete Your Whisker Climb Online Account</h1>
+    <p>
+      This page explains how to delete your online account for <strong>Whisker Climb</strong>
+      (package <code>com.whiskerclimb.game</code>), published by <strong>VayuVoid</strong>.
+    </p>
+
+    <h2>Option 1: Delete inside the app (fastest)</h2>
+    <ol>
+      <li>Open <strong>Whisker Climb</strong> on your Android phone.</li>
+      <li>Make sure you are signed in to Google Play Games and online.</li>
+      <li>Open <strong>Settings</strong>.</li>
+      <li>Tap <strong>Delete online account</strong>.</li>
+      <li>Confirm when asked a second time.</li>
+    </ol>
+    <p>Deletion runs immediately through our server.</p>
+
+    <h2>Option 2: Request deletion by email</h2>
+    <p>
+      If you no longer have access to the app or phone, email
+      <strong>vayuvoid@gmail.com</strong> with the subject
+      <em>"Whisker Climb account deletion request"</em>.
+    </p>
+    <p>
+      Include your <strong>6-character player code</strong> (if you know it) or the
+      <strong>Google Play Games display name</strong> you used in the game so we can locate your account.
+      We will process your request after confirming you own the account.
+    </p>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>Your online player profile: Google Play display name, cat skin and hat, best score, best height, run count, sharing choice, and account creation time.</li>
+      <li>Your permanent 6-character player code.</li>
+      <li>Your reward records (received and unreceived).</li>
+      <li>Your Firebase Authentication login.</li>
+      <li>Your player ID, name, and details from friend pairs (each pair is reduced to only whether its reward was settled and whether its status is <em>removed</em> or <em>blocked</em>).</li>
+      <li>Your display name and player ID from other players' unreceived reward records.</li>
+    </ul>
+
+    <h2>What is kept</h2>
+    <ul>
+      <li>
+        <strong>Hashed reward and rate-limit record:</strong> an irreversible HMAC-SHA256 hash storing
+        whether you were already invited and how many invite or add rewards have been paid, plus
+        recent rate-limit window counters. This prevents deleting
+        and rejoining to reset reward limits.
+      </li>
+      <li>
+        <strong>Stripped pair records:</strong> only the hashed pair ID, settled flag, and
+        <em>removed</em> / <em>blocked</em> status, with no player IDs, names, or scores. Existing blocks
+        remain in place.
+      </li>
+      <li>
+        <strong>Purchase verification records:</strong> SHA-256 hash of a purchase token, product ID,
+        saved flag, and timestamp. These are not linked to your player ID.
+      </li>
+      <li>
+        <strong>Anonymous aggregate usage counts:</strong> daily totals with no player or device ID.
+      </li>
+      <li>
+        <strong>Local progress on your phone:</strong> stays on your device until you clear app data
+        or uninstall the app.
+      </li>
+      <li>
+        <strong>Google Play Games data:</strong> leaderboards, achievements, and Saved Games stored in
+        your Google account are managed directly by Google.
+      </li>
+    </ul>
+
+    <div class="note">
+      <strong>Rejoining later:</strong> If you sign in again with the same Google Play Games account,
+      a new player code is created, but previously settled friend pairs and reward limits stay settled.
+    </div>
+
+    <footer>
+      <p>
+        Whisker Climb &middot; VayuVoid &middot; Questions: <strong>vayuvoid@gmail.com</strong><br>
+        Privacy Policy: <a href="privacy.html">privacy.html</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
