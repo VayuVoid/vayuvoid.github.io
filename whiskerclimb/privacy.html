@@ -63,13 +63,13 @@
 <body>
   <main>
     <h1>Privacy Policy: Whisker Climb</h1>
-    <p>For the Android game <strong>Whisker Climb</strong> (<code>com.whiskerclimb.game</code>). Last updated: 1 January 2027.</p>
+    <p>For the Android game <strong>Whisker Climb</strong> (<code>com.whiskerclimb.game</code>). Last updated: 2 January 2027.</p>
 
     <h2>Who we are</h2>
     <p>Whisker Climb is published by <strong>VayuVoid</strong>. If you have questions about this policy or your data, email <strong>vayuvoid@gmail.com</strong>.</p>
 
     <h2>What we collect and why</h2>
-    <p>You can play Whisker Climb offline without signing in. Online features are optional and use Google Play Games sign-in.</p>
+    <p>You can play Whisker Climb without signing in. The game needs an internet connection, because it is paid for by ads; with Remove Ads you can play offline. To see whether there is a connection, the game opens a small Google test address, which receives your IP address like any web request and nothing else from us. Friends, leaderboards and other online features are optional and use Google Play Games sign-in.</p>
 
     <h3>1. Account and profile (only if you sign in with Google Play Games)</h3>
     <p>When you sign in to Google Play Games and use online features, the game sends a Google Play Games server auth code to our server (Firebase Cloud Functions in <code>asia-south1</code>, Firestore database). Our server verifies it with Google and creates a Firebase account (<code>pg_&lt;Play Games player ID&gt;</code>).</p>
@@ -120,7 +120,7 @@
     <p>Because these are strictly anonymous sums with no user identifier, they cannot be tied back to you or individually deleted.</p>
 
     <h3>5. Ads (Google AdMob &amp; UMP consent)</h3>
-    <p>Whisker Climb shows optional rewarded ads and occasional skippable ads via <strong>Google AdMob</strong> (none of them once you buy Remove Ads). AdMob may collect your <strong>Advertising ID</strong>, IP address/approximate location, device info, and diagnostics to serve and measure ads in accordance with Google's privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
+    <p>Whisker Climb shows optional rewarded ads and skippable ads (between runs, or when the game opens) via <strong>Google AdMob</strong> (none of them once you buy Remove Ads). AdMob may collect your <strong>Advertising ID</strong>, IP address/approximate location, device info, and diagnostics to serve and measure ads in accordance with Google's privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
     <p>Where required (such as the EEA and certain US states), we show Google's User Messaging Platform (UMP) consent form before loading ads. You can change your choice at any time in <strong>Settings → Privacy choices</strong>.</p>
 
     <h3>6. Saved Games and Leaderboards (Google Play Games)</h3>
@@ -129,7 +129,7 @@
     <h3>7. Local storage and notifications on your phone</h3>
     <ul>
       <li>Your save file, settings, and (if signed in) Firebase refresh token are stored locally on your device. In release builds, the save file is encrypted (<code>save.dat</code>).</li>
-      <li>The optional daily reminder is a <strong>local Android notification</strong> scheduled on your phone only if you say yes. It sends no data to our server. You can turn it off in <strong>Settings</strong>.</li>
+      <li>The optional daily reminder is a <strong>local Android notification</strong> scheduled on your phone. It is on by default for new players where Android allows notifications; otherwise it starts only if you allow them. It sends no data to our server. You can turn it off in <strong>Settings</strong>.</li>
     </ul>
 
     <h2>How we share data</h2>
